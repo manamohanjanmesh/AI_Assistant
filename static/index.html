@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local RAG Assistant — CS (AIDS).pdf</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Top Bar (44px) -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="app-dot"></span>
+      <span class="app-title">Local RAG Assistant — CS (AIDS).pdf</span>
+    </div>
+    <div class="topbar-center">
+      <span class="status-pill">
+        <span class="status-dot"></span>
+        Offline Mode &bull; Local Engine: phi4-mini (3.8B)
+      </span>
+    </div>
+    <div class="topbar-right">
+      <span class="ram-badge" id="topbarRam">RAM: -- GB</span>
+    </div>
+  </header>
+
+  <!-- 3-Panel Main Workspace -->
+  <main class="workspace">
+    <!-- 1. Left Panel (~260px) -->
+    <aside class="panel left-panel">
+      <section class="engine-card">
+        <div class="card-title">RETRIEVAL ENGINE</div>
+
+        <label class="field-label" for="retrievalMethod">Retrieval Method</label>
+        <select id="retrievalMethod" class="select-input">
+          <option value="hybrid" selected>Hybrid (BM25 + Dense)</option>
+          <option value="dense">Dense (BGE-small)</option>
+          <option value="bm25">BM25 (Keyword)</option>
+        </select>
+
+        <div class="toggle-row">
+          <div class="toggle-copy">
+            <span class="toggle-title">Grounding Truth</span>
+            <span class="toggle-sub">Abstain if missing</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="groundingToggle" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </section>
+
+      <button id="newChatBtn" class="btn-new-chat" type="button">
+        <span>+</span> New Chat
+      </button>
+
+      <div class="chats-header">
+        <span class="card-title">RECENT CHATS</span>
+        <div class="memory-pill">Active Run Only (In-Memory &bull; Clears on Restart)</div>
+      </div>
+
+      <div id="chatList" class="chat-list" role="list"></div>
+
+      <footer class="left-footer" id="indexFooter">
+        Local Index: Hybrid + Reranker | 157 Pages
+      </footer>
+    </aside>
+
+    <!-- 2. Middle Panel (Chat Workspace) -->
+    <section class="panel chat-panel">
+      <header class="chat-header">
+        <div class="chat-header-left">
+          <h1 class="chat-title" id="activeChatTitle"># New Chat</h1>
+          <span class="chat-subtitle" id="chatSubtitle">Connected to CS (AIDS).pdf (157 pages)</span>
+        </div>
+        <button id="summarizeBtn" class="btn-summary" type="button" title="Summarize full chat">
+          Chat Summary
+        </button>
+      </header>
+
+      <div id="summaryBanner" class="summary-banner hidden">
+        <div class="summary-banner-head">
+          <span>Chat Summary (phi4-mini)</span>
+          <button id="closeSummaryBtn" class="icon-close" type="button" aria-label="Close summary">&times;</button>
+        </div>
+        <div id="summaryContent" class="summary-body"></div>
+      </div>
+
+      <div id="chatFeed" class="chat-feed"></div>
+
+      <form id="composerForm" class="composer">
+        <div class="composer-row">
+          <input
+            id="queryInput"
+            class="query-input"
+            type="text"
+            placeholder="Ask about AICTE CS (AI&amp;DS) Curriculum..."
+            autocomplete="off"
+          />
+          <button id="sendBtn" class="btn-send" type="submit">Send</button>
+        </div>
+        <div class="composer-meta">
+          phi4-mini (3.8B) &bull; 0.0 temp &bull; Local RAG
+        </div>
+      </form>
+    </section>
+
+    <!-- 3. Right Panel (Full 157-Page Scrollable PDF Preview) -->
+    <section class="panel pdf-panel">
+      <header class="pdf-toolbar">
+        <div class="pdf-toolbar-title">
+          PDF PREVIEW: CS (AIDS).pdf (<span id="pdfTotalPagesLabel">157</span> Pages)
+        </div>
+        <div class="pdf-toolbar-controls">
+          <div class="page-jumper">
+            <span>Page</span>
+            <input id="pageInput" type="number" min="1" max="157" value="1" />
+            <span>/ <span id="pdfTotalCount">157</span></span>
+          </div>
+          <div class="zoom-controls">
+            <button id="zoomOutBtn" class="btn-zoom" type="button" title="Zoom out">-</button>
+            <span id="zoomLabel" class="zoom-label">100%</span>
+            <button id="zoomInBtn" class="btn-zoom" type="button" title="Zoom in">+</button>
+          </div>
+          <button id="citationsPillBtn" class="citations-pill" type="button" title="Cycle active citations">
+            0 Active Citations Highlighted
+          </button>
+        </div>
+      </header>
+
+      <div class="pdf-body">
+        <!-- Sub-column 1: Left Cited Thumbnails Rail (~76px) -->
+        <aside id="thumbRail" class="thumb-rail" aria-label="Cited page thumbnails"></aside>
+
+        <!-- Sub-column 2: Center Continuous 157-Page Viewer -->
+        <div id="pdfScroller" class="pdf-scroller"></div>
+
+        <!-- Sub-column 3: Right Edge Marker Rail (~52px) -->
+        <aside id="markerRail" class="marker-rail" aria-label="Page citation markers"></aside>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

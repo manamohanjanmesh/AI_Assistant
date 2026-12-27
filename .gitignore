@@ -1,0 +1,20 @@
+# Python environments
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local caches & build artifacts
+.pytest_cache/
+.streamlit/
+data/index/
+data/models/
+data/eval/results_*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

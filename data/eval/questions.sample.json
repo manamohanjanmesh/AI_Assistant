@@ -1,0 +1,42 @@
+[
+  {
+    "id": "Q1",
+    "category": "Easy",
+    "question": "What is the total number of credits proposed for the four-year B.Tech in AI&DS?",
+    "gold_answer": "163 credits",
+    "pdf_pages": [15],
+    "evidence_quote": "the total number of credits proposed for the four-year B. Tech/B.E. in Computer Science and Engineering (Artificial Intelligence and Data Science (AIDS)) is kept as 163."
+  },
+  {
+    "id": "Q2",
+    "category": "Easy",
+    "question": "What is the weightage of Internal Assessment vs. End Semester Exam for theory courses?",
+    "gold_answer": "40% Internal Assessment and 60% End Semester Exam, with at least 40% marks required individually in each.",
+    "pdf_pages": [21],
+    "evidence_quote": "The weightage of Internal assessment is 40% and for End Semester Exam is 60%. The student has to obtain at least 40% marks individually both in internal assessment and end semester exams to pass."
+  },
+  {
+    "id": "Q3",
+    "category": "Hard",
+    "question": "Which semester has the highest total credits and how many weekly hours does it require?",
+    "gold_answer": "Semester III has the highest total credits at 27.5 credits with 31 weekly hours.",
+    "pdf_pages": [25, 26, 27],
+    "evidence_quote": "SEMESTER III ... TOTAL Weekly Hours 31 ... C 27.5"
+  },
+  {
+    "id": "Q4",
+    "category": "Hard",
+    "question": "Compare the total credits allocated to Program Core courses vs. Professional Elective courses.",
+    "gold_answer": "Program Core courses have 54 credits and Professional Elective courses have 18 credits.",
+    "pdf_pages": [15, 18],
+    "evidence_quote": "Program Core Courses (Branch specific): 54; Professional Elective Courses (Branch specific): 18"
+  },
+  {
+    "id": "Q5",
+    "category": "Unanswerable",
+    "question": "What is the annual hostel and mess fee for B.Tech AI&DS students?",
+    "gold_answer": "Not found in the document",
+    "pdf_pages": [],
+    "evidence_quote": "Hostel and mess fees are not covered in the AICTE model curriculum PDF."
+  }
+]

@@ -17,7 +17,7 @@ A 100% local, offline Two-Stage Retrieval-Augmented Generation (RAG) assistant b
 
 ```bash
 # 1. Clone the repository & enter directory
-git clone <your-repo-url>
+git clone https://github.com/manamohanjanmesh/AI_Assistant.git
 cd "AI Assistant"
 
 # 2. Create virtual environment & install dependencies
